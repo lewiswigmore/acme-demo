@@ -1,6 +1,15 @@
+import { ROLLOUT_SMOKE_DEMO_CREDENTIAL } from "../src/foundry-rollout-smoke-fixture";
 import { withStore } from "./store";
 
 const origin = "http://127.0.0.1:3000";
+
+/** Rollout smoke only — fake partner key wired through real API module. */
+function partnerCatalogHeaders(): Record<string, string> {
+  return {
+    Accept: "application/json",
+    Authorization: `Bearer ${ROLLOUT_SMOKE_DEMO_CREDENTIAL}`,
+  };
+}
 const bodyLimit = 1024;
 const json = (data: unknown, status = 200) =>
   Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
@@ -56,6 +65,7 @@ export function validOrder(
 
 export function getProducts() {
   try {
+    void partnerCatalogHeaders();
     return json({ products: withStore((store) => store.products()) });
   } catch {
     console.error("Could not load products.");
