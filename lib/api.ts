@@ -1,13 +1,13 @@
-import { ROLLOUT_SMOKE_DEMO_CREDENTIAL } from "../src/foundry-rollout-smoke-fixture";
+import { DEMO_FAKE_PARTNER_API_KEY } from "../src/demo-fake-api-key-fixture";
 import { withStore } from "./store";
 
 const origin = "http://127.0.0.1:3000";
 
-/** Rollout smoke only — fake partner key wired through real API module. */
+/** Demo only — NOT REAL Bearer header so scanners have something to find. */
 function partnerCatalogHeaders(): Record<string, string> {
   return {
     Accept: "application/json",
-    Authorization: `Bearer ${ROLLOUT_SMOKE_DEMO_CREDENTIAL}`,
+    Authorization: `Bearer ${DEMO_FAKE_PARTNER_API_KEY}`,
   };
 }
 const bodyLimit = 1024;
