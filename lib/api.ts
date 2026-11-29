@@ -1,6 +1,15 @@
+import { DEMO_FAKE_PARTNER_API_KEY } from "../src/demo-fake-api-key-fixture";
 import { withStore } from "./store";
 
 const origin = "http://127.0.0.1:3000";
+
+/** Demo only — NOT REAL Bearer header so scanners have something to find. */
+function partnerCatalogHeaders(): Record<string, string> {
+  return {
+    Accept: "application/json",
+    Authorization: `Bearer ${DEMO_FAKE_PARTNER_API_KEY}`,
+  };
+}
 const bodyLimit = 1024;
 const json = (data: unknown, status = 200) =>
   Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
@@ -56,6 +65,7 @@ export function validOrder(
 
 export function getProducts() {
   try {
+    void partnerCatalogHeaders();
     return json({ products: withStore((store) => store.products()) });
   } catch {
     console.error("Could not load products.");
