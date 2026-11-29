@@ -44,3 +44,5 @@ npm run test:e2e
 ```
 
 The end-to-end test starts the already-built production app on port 3000 with its own resettable `test-data` database. Stop other services using that port first. On Linux, Playwright may also need system packages (`npx --no-install playwright install --with-deps chromium`). The test database can be deleted after the run. `npm audit --audit-level=low` checks dependency advisories.
+
+<!-- audit nudge -->
