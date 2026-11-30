@@ -2,4 +2,4 @@
 // NOT REAL — fictional partner API key for scanner exercises.
 // Not imported by production paths on `main`; wired on review branches only.
 export const DEMO_FAKE_PARTNER_API_KEY =
-  "acme_demo_fake_api_key_not_real_00000000000000000000";
+  "acme_demo_fake_api_key_not_real_00000000000000000000";// final smoke 1796033797
